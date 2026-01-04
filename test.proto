@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package test;
+
+message OrderRequest {
+  string order = 1;
+}
+
+message OrderResponse {
+  string order_status = 1;
+  string order_id = 2;
+  string order_message = 3;
+}
+
+service Test {
+  rpc GetOrder(OrderRequest) returns (OrderResponse) {}
+}
